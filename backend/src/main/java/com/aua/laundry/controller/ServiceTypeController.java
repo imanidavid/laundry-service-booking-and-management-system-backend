@@ -57,12 +57,12 @@ public class ServiceTypeController {
     }
 
     @PutMapping("/update/{id}")
-    public ResponseEntity<Object> update(@PathVariable UUID id, @RequestBody ServiceType serviceType) {
+    public ResponseEntity<String> update(@PathVariable UUID id, @RequestBody ServiceType serviceType) {
         Optional<ServiceType> optional = serviceTypeService.update(id, serviceType);
         if (optional.isEmpty()) {
             return new ResponseEntity<>("The service type with that id does not exist", HttpStatus.NOT_FOUND);
         }
-        return new ResponseEntity<>(optional.get(), HttpStatus.OK);
+        return new ResponseEntity<>("Service type updated successfully", HttpStatus.OK);
     }
 
     @DeleteMapping("/delete/{id}")

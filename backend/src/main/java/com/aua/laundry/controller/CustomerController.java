@@ -67,12 +67,12 @@ public class CustomerController {
     }
 
     @PutMapping("/update/{id}")
-    public ResponseEntity<Object> update(@PathVariable UUID id, @RequestBody Customer customer) {
+    public ResponseEntity<String> update(@PathVariable UUID id, @RequestBody Customer customer) {
         Optional<Customer> optional = customerService.update(id, customer);
         if (optional.isEmpty()) {
             return new ResponseEntity<>("The customer with that id does not exist", HttpStatus.NOT_FOUND);
         }
-        return new ResponseEntity<>(optional.get(), HttpStatus.OK);
+        return new ResponseEntity<>("Customer updated successfully", HttpStatus.OK);
     }
 
     @DeleteMapping("/delete/{id}")

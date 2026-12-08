@@ -57,12 +57,12 @@ public class MachineController {
     }
 
     @PutMapping("/update/{id}")
-    public ResponseEntity<Object> update(@PathVariable UUID id, @RequestBody Machine machine) {
+    public ResponseEntity<String> update(@PathVariable UUID id, @RequestBody Machine machine) {
         Optional<Machine> optional = machineService.update(id, machine);
         if (optional.isEmpty()) {
             return new ResponseEntity<>("The machine with that id does not exist", HttpStatus.NOT_FOUND);
         }
-        return new ResponseEntity<>(optional.get(), HttpStatus.OK);
+        return new ResponseEntity<>("Machine updated successfully", HttpStatus.OK);
     }
 
     @DeleteMapping("/delete/{id}")
