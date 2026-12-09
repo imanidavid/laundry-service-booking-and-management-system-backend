@@ -59,8 +59,8 @@ public class AttendantService {
             } else {
                 attendant.setMachine(request.getMachine());
             }
-        } else {
-            attendant.setMachine(null);
+        } else if (request.getMachine() != null) {
+            attendant.setMachine(request.getMachine());
         }
         if (request.getServiceTypes() != null) {
             attendant.getServiceTypes().clear();

@@ -59,12 +59,12 @@ public class AttendantController {
     }
 
     @PutMapping("/update/{id}")
-    public ResponseEntity<Object> update(@PathVariable UUID id, @RequestBody Attendant attendant) {
+    public ResponseEntity<String> update(@PathVariable UUID id, @RequestBody Attendant attendant) {
         Optional<Attendant> optional = attendantService.update(id, attendant);
         if (optional.isEmpty()) {
             return new ResponseEntity<>("The attendant with that id does not exist", HttpStatus.NOT_FOUND);
         }
-        return new ResponseEntity<>(optional.get(), HttpStatus.OK);
+        return new ResponseEntity<>("Attendant updated successfully", HttpStatus.OK);
     }
 
     @PutMapping("/{attendantId}/service-types/{serviceTypeId}")
